@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fadel Alhashim · From spark to screen</title>
+<meta name="claude:search" content="A 3D scroll-driven portfolio for a full stack web and Flutter mobile developer. Scrolling plays a teal, toy-like 3D scene: a chibi cartoon character at a desk gets an idea, a spark becomes a glowing thread that draws code, a browser window and a phone, then the camera flies into the phone screen, which opens as a working app with projects, skills, about and contact. An immersive Three.js portfolio in the style of award-winning interactive sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=21">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="loader"><i></i><p>Lighting up the idea…</p></div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="scroll"></div>
+
+<header class="top">
+  <a class="brand" href="#" id="home"><span class="dot"></span><b data-bind="short"></b></a>
+  <div class="tr"><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg class="ic-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="ic-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound</span></button>
+  <button id="skip" type="button">Skip to the app</button></div>
+</header>
+
+<nav id="rail" aria-label="Story chapters">
+  <div class="bar"><i id="fill"></i></div>
+  <button data-p="0">Desk</button>
+  <button data-p="0.15">Spark</button>
+  <button data-p="0.3">Code</button>
+  <button data-p="0.45">Web</button>
+  <button data-p="0.6">Mobile</button>
+  <button data-p="1">App</button>
+</nav>
+
+<div id="kbd" aria-hidden="true"><span></span><b></b></div>
+<div id="hi" aria-hidden="true">Hi, I'm Fadel <span>👋</span></div>
+<div class="caps">
+  <section class="cap hero" data-a="-1" data-b="0.07">
+    <p class="kick"><b data-bind="short"></b> · <span data-bind="role"></span></p>
+    <h1 data-bind="tagline"></h1>
+    <p class="hint"><span class="mouse"></span><span>Scroll to watch an idea become an app<em class="kb"> · or just start typing</em></span></p>
+    <p class="local"><i></i><span id="gz"></span></p>
+  </section>
+  <section class="cap" data-a="0.1" data-b="0.2"><h2>Every product starts as a spark.</h2><p><span id="when">A late night</span>, a blank screen, and one idea that will not let go.</p></section>
+  <section class="cap right" data-a="0.22" data-b="0.37"><h2>Then the idea becomes code.</h2><p id="stackline"></p></section>
+  <section class="cap" data-a="0.41" data-b="0.5"><h2>Code becomes an interface.</h2><p>Full stack web apps, from the interface to the API.</p></section>
+  <section class="cap right" data-a="0.53" data-b="0.64"><h2>And the interface fits in your hand.</h2><p>Flutter apps for iOS and Android, from one codebase.</p></section>
+  <section class="cap center" data-a="0.69" data-b="0.82"><h2>Step inside.</h2></section>
+</div>
+
+<div id="os" aria-hidden="true">
+  <div class="wall"></div>
+  <div class="sb"><span id="clock">9:41</span><span class="island"><i></i>Available for work</span><span class="sys"><button class="snd mini" id="snd2" type="button" aria-pressed="false" aria-label="Turn sound on"><svg class="ic-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="ic-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><svg viewBox="0 0 34 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z"/><rect x="19" y="2" width="12" height="8" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="20.6" y="3.6" width="8.8" height="4.8" rx="1.2"/><path d="M32 5v2"/></svg></span></div>
+  <main class="home">
+    <section class="w-clock"><b id="bigclock">9:41</b><span id="date"></span></section>
+    <section class="w-hero">
+      <img class="me" id="me" alt="">
+      <p class="hi">Hi, I'm <b data-bind="short"></b></p>
+      <h2 data-bind="tagline"></h2>
+      <p class="role" data-bind="role"></p>
+    </section>
+    <section class="grid" id="icons"></section>
+  </main>
+  <nav class="dock" id="dock"></nav>
+  <div id="win" class="win" hidden>
+    <header><button class="back" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="wtitle"></h3></header>
+    <div class="body" id="wbody"></div>
+  </div>
+</div>
+
+<script type="module" src="main.js?v=21"></script>
+</body>
+</html>
